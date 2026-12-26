@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портал приёма и ИИ-разбора заявок</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Портал приёма и ИИ-разбора клиентских заявок</h1>
+      <p class="subtitle">
+        Заполните форму или выберите демо-пример — ИИ определит категорию,
+        приоритет, краткую суть и подготовит черновик ответа.
+      </p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Новое обращение</h2>
+
+        <div class="demo-buttons" role="group" aria-label="Безопасные демо-примеры">
+          <button type="button" class="demo-btn" data-demo="0">Пример 1: сбой сайта</button>
+          <button type="button" class="demo-btn" data-demo="1">Пример 2: вопрос об оплате</button>
+          <button type="button" class="demo-btn" data-demo="2">Пример 3: просьба о консультации</button>
+        </div>
+
+        <form id="intake-form" novalidate>
+          <label for="contact">Контакт клиента</label>
+          <input
+            type="text"
+            id="contact"
+            name="contact"
+            placeholder="Например: ivanov@example.com или +7 900 000-00-00"
+            autocomplete="off"
+          >
+
+          <label for="text">Текст обращения</label>
+          <textarea
+            id="text"
+            name="text"
+            rows="7"
+            maxlength="1500"
+            placeholder="Опишите обращение клиента (до 1500 символов)…"
+          ></textarea>
+          <div class="counter" id="counter" aria-live="polite">0 / 1500</div>
+
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="primary-btn">Разобрать</button>
+            <button type="button" id="clear-btn" class="secondary-btn">Очистить форму</button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="card result-card" id="result-card" hidden aria-labelledby="result-title">
+        <h2 id="result-title">Результат разбора</h2>
+        <dl class="result-grid">
+          <dt>Категория</dt>
+          <dd id="result-category">—</dd>
+          <dt>Приоритет</dt>
+          <dd id="result-priority"><span class="badge">—</span></dd>
+          <dt>Краткая суть</dt>
+          <dd id="result-summary">—</dd>
+        </dl>
+        <h3>Черновик ответа</h3>
+        <p class="draft" id="result-draft"></p>
+        <button type="button" id="copy-btn" class="secondary-btn">Скопировать черновик ответа</button>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Учебный проект. Данные обращений вымышленные.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
